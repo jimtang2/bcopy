@@ -75,7 +75,7 @@ func Collect(ctx context.Context, rootPath string, filter *analyzer.Filter, maxD
 					return filepath.SkipDir
 				}
 
-				if !filter.ShouldInclude(relPath + "/dummy.go") {
+				if filter.ShouldSkipDir(relPath) {
 					return filepath.SkipDir
 				}
 			}

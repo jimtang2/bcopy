@@ -1,6 +1,7 @@
 package analyzer
 
 import (
+	"fmt"
 	"bufio"
 	"bytes"
 	"io"
@@ -165,6 +166,7 @@ func (f *Filter) ShouldInclude(path string) bool {
 
 	for _, re := range f.excludePatterns {
 		if re.MatchString(path) {
+			fmt.Println("-", path)
 			return false
 		}
 	}
@@ -172,6 +174,7 @@ func (f *Filter) ShouldInclude(path string) bool {
 	if f.respectGitignore {
 		for _, g := range f.gitignoreGlobs {
 			if g.Match(path) {
+				fmt.Println("-", path)
 				return false
 			}
 		}
@@ -191,9 +194,10 @@ func (f *Filter) ShouldInclude(path string) bool {
 	}
 
 	if !f.allowedExts[ext] {
+		fmt.Println("-", path)
 		return false
 	}
-
+	fmt.Println("+", path)
 	return true
 }
 
@@ -230,4 +234,21 @@ func CountLines(filePath string) (int, error) {
 	}
 
 	return count, nil
+}
+
+func (f *Filter) ShouldSkipDir(relPath string) bool {
+	p := filepath.ToSlash(relPath)
+	for _, re := range f.excludePatterns {
+		if re.MatchString(p) {
+			return true
+		}
+	}
+	if f.respectGitignore {
+		for _, g := range f.gitignoreGlobs {
+			if g.Match(p) || g.Match(p+"/") {
+				return true
+			}
+		}
+	}
+	return false
 }

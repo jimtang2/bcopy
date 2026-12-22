@@ -21,10 +21,6 @@ Perfect for sharing code context with LLMs, code reviews, or documentation.
 ## Installation
 
 ```bash
-# Homebrew
-brew tap nodelike/tap
-brew install bcopy
-
 # Go
 go install github.com/nodelike/bcopy/cmd/bcopy@latest
 ```
@@ -99,5 +95,5 @@ Clipboard support (macOS, Linux, Windows) • Works best in git repos but runs a
 
 [MIT License](LICENSE)
 
-made with ❤️ by [@nodelike](https://nodelike.com/)
+Forked from same project by [@nodelike](https://nodelike.com/)
 
